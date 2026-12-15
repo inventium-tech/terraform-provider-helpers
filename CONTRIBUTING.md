@@ -9,7 +9,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for design context.
 
 Prerequisites:
 
-- mise `2026.10.4` or newer (installs Go `1.27.3`, `prek`, and `gitleaks`)
+- mise `2026.10.4` or newer (installs Go `1.27.5`, `prek`, and `gitleaks`)
 - Terraform CLI `>= 1.11`
 
 Typical local bootstrap:
