@@ -25,7 +25,7 @@ Layered package-oriented Go project:
 | Component               | Responsibility                                          |
 |-------------------------|---------------------------------------------------------|
 | `main.go`               | Provider server entrypoint for Terraform plugin runtime |
-| `internal/provider`     | Function and ephemeral resource definitions and tests  |
+| `internal/provider`     | Function and ephemeral resource definitions and tests   |
 | `internal/validators`   | Input and schema validation helpers                     |
 | `internal/custom_types` | Shared custom type abstractions                         |
 | `internal/utils`        | Reusable low-level utility functions                    |
