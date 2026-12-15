@@ -1,0 +1,30 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.ProviderName}}"
+subcategory: "OS"
+description: |-
+  Read an environment variable as an ephemeral value.
+---
+
+# {{.Type | title }}: {{.Name}}
+
+Reads an environment variable from the **provider process** environment at runtime. For remote runs, this is the
+environment where the provider runs, not necessarily your local shell. Terraform 1.10 or later is required.
+
+If the variable is present, its value wins even when it is empty. If it is absent, `fallback` is used when provided;
+otherwise the value is an empty string. Both `fallback` and `value` are sensitive. Do not hardcode secrets in
+configuration; provide them through an appropriate secret mechanism instead. A literal fallback is still part of
+the configuration and can appear in plan files despite being marked sensitive.
+
+Terraform permits ephemeral values only in [ephemeral contexts](https://developer.hashicorp.com/terraform/language/block/ephemeral).
+They cannot be used in root outputs or ordinary persisted resource arguments. Write-only resource arguments require
+Terraform 1.11 or later. Terraform omits ephemeral values from plan and state files, but a consuming provider or
+external system may handle them differently.
+
+## Example Usage
+
+The AWS provider configuration below illustrates consumption in a provider block. Supply the other AWS credentials
+and configure the session token in the environment where the Helpers provider runs.
+
+{{ tffile .ExampleFile }}
+
+{{ .SchemaMarkdown | trimspace }}
