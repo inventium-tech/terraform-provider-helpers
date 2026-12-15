@@ -4,13 +4,13 @@ page_title: "Provider: Helpers"
 
 # Helpers Provider
 
-The Helpers Provider for Terraform is a utility provider that offers a handy set of functions that can be used in your
-Terraform configurations.
+The Helpers Provider for Terraform offers functions and ephemeral resources for Terraform configurations.
 
-The Helpers Provider function are a good complement to the Terraform built-in functions and can be used to expand
-the language capabilities. This provider does not manage any resources or data sources.
+The Helpers Provider functions complement the Terraform built-in functions and can be used to expand
+the language capabilities. This provider does not manage infrastructure or provide data sources.
 
-Use the navigation to the left to read about the available functions.
+Provider functions require Terraform 1.8 or later; ephemeral resources require Terraform 1.10 or later.
+Use the navigation to the left to read about available functions and ephemeral resources.
 
 ## Example Usage
 

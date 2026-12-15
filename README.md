@@ -4,10 +4,10 @@
 
 # Terraform Provider: Helpers
 
-Utility Terraform provider that adds reusable helper functions to extend Terraform language capabilities.
+Utility Terraform provider that adds reusable helper functions and ephemeral resources.
 
 ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/inventium-tech/terraform-provider-helpers?style=for-the-badge&logo=go)
-![Terraform version](https://img.shields.io/badge/terraform-v1.11-black?style=for-the-badge&logo=terraform&color=844FBA)
+![Terraform version](https://img.shields.io/badge/terraform-v1.8%2B-black?style=for-the-badge&logo=terraform&color=844FBA)
 ![Terraform Provider Downloads](https://img.shields.io/terraform/provider/dw/5756?style=for-the-badge&logo=terraform&color=844FBA)
 ![GitHub License](https://img.shields.io/github/license/inventium-tech/terraform-provider-helpers?style=for-the-badge)
 
@@ -19,7 +19,7 @@ Utility Terraform provider that adds reusable helper functions to extend Terrafo
 
 ## Quick Start
 
-Terraform 1.8+ is required to use provider functions.
+Terraform 1.8+ is required to use provider functions. Ephemeral resources require Terraform 1.10+.
 
 ```terraform
 terraform {
@@ -54,7 +54,7 @@ Expected result: output `updated_value = {"key1" = "new_value"}`.
 
 - Adds helper functions that complement built-in Terraform functions.
 - Supports object, collection, and OS-environment function use cases.
-- Focuses on function-only extensions (no resources or data sources).
+- Offers an ephemeral environment-variable resource; it does not manage infrastructure or provide data sources.
 
 ## Available Functions
 
@@ -66,11 +66,15 @@ Expected result: output `updated_value = {"key1" = "new_value"}`.
   - [object_contains_keys](./docs/functions/object_contains_keys.md)
 - OS: [os_get_env](./docs/functions/os_get_env.md), [os_check_env](./docs/functions/os_check_env.md)
 
+## Available Ephemeral Resources
+
+- [helpers_os_get_env](./docs/ephemeral-resources/os_get_env.md)
+
 ## Documentation
 
 | Document                             | Purpose                                  |
 |--------------------------------------|------------------------------------------|
-| [docs/index.md](./docs/index.md)     | End-user provider and function reference |
+| [docs/index.md](./docs/index.md)     | End-user provider reference              |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Change process for contributors          |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | System structure and design decisions    |
 | [AGENTS.md](./AGENTS.md)             | AI/automation execution rules            |

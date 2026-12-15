@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/ephemeral"
 	"github.com/hashicorp/terraform-plugin-framework/function"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
@@ -12,8 +13,9 @@ import (
 )
 
 var (
-	_ provider.Provider              = &HelpersProvider{}
-	_ provider.ProviderWithFunctions = &HelpersProvider{}
+	_ provider.Provider                       = &HelpersProvider{}
+	_ provider.ProviderWithFunctions          = &HelpersProvider{}
+	_ provider.ProviderWithEphemeralResources = &HelpersProvider{}
 )
 
 type HelpersProvider struct {
@@ -31,7 +33,7 @@ func (h *HelpersProvider) Metadata(_ context.Context, _ provider.MetadataRequest
 func (h *HelpersProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Attributes:  map[string]schema.Attribute{},
-		Description: "The Helpers Provides offers a set of functions to help with common tasks.",
+		Description: "The Helpers Provider offers functions and ephemeral resources to help with common tasks.",
 	}
 }
 
@@ -47,6 +49,10 @@ func (h *HelpersProvider) DataSources(ctx context.Context) []func() datasource.D
 func (h *HelpersProvider) Resources(ctx context.Context) []func() resource.Resource {
 	tflog.Trace(ctx, "This provider does not have any resources")
 	return nil
+}
+
+func (h *HelpersProvider) EphemeralResources(_ context.Context) []func() ephemeral.EphemeralResource {
+	return []func() ephemeral.EphemeralResource{NewOsGetEnvEphemeralResource}
 }
 
 func (h *HelpersProvider) Functions(_ context.Context) []func() function.Function {
