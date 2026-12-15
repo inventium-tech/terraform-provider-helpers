@@ -76,4 +76,4 @@ Expected result: output `updated_value = {"key1" = "new_value"}`.
 | [AGENTS.md](./AGENTS.md)             | AI/automation execution rules            |
 | [LICENSE](./LICENSE)                 | License terms                            |
 
-Supported platform note: CI validates on Linux with Go and Terraform 1.11.x/1.12.x.
+Supported platform note: CI validates on Linux with Go and [Terraform 1.11.x through 1.17.x](.github/workflows/ci.yml).
