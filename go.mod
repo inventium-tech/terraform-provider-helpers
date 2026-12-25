@@ -1,8 +1,6 @@
 module terraform-provider-helpers
 
-go 1.27.4
-
-toolchain go1.27.5
+go 1.27.5
 
 require (
 	github.com/hashicorp/terraform-plugin-docs v0.25.0
@@ -11,7 +9,7 @@ require (
 	github.com/hashicorp/terraform-plugin-go v0.31.0
 	github.com/hashicorp/terraform-plugin-log v0.11.0
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
-	github.com/kaptinlin/jsonschema v0.9.14
+	github.com/kaptinlin/jsonschema v0.9.15
 	gopkg.in/yaml.v3 v3.0.1
 )
 
